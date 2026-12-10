@@ -150,6 +150,7 @@ svg .fill { fill: currentColor; stroke: none; }
 .facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font-size: 0.8125rem; color: var(--muted); }
 .facts dd { font-size: 0.9375rem; font-weight: 700; text-align: right; }
+.facts dd small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--ink-2); }
 
 /* ---------- 丸い写真の横スクロール ---------- */
 .circle-scroll {
@@ -319,6 +320,11 @@ textarea.input { min-height: 132px; line-height: 1.8; resize: vertical; }
 
 /* ---------- ② 大会に間に合う？ ---------- */
 .deadline { padding: 22px 20px; background: var(--paper); border: 1px solid var(--line); }
+.deadline__kind { margin: 0 0 18px; padding: 0; border: 0; }
+.deadline__kind legend { padding: 0; }
+.deadline__kind label { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; min-height: 44px; font-size: 0.9375rem; cursor: pointer; }
+.deadline__kind label small { flex-basis: 100%; padding-left: 30px; margin-top: -6px; font-size: 0.8125rem; color: var(--muted); }
+.deadline__kind input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
 .deadline__result { margin-top: 22px; }
 .deadline__status { display: inline-block; padding: 4px 12px; font-size: 0.9375rem; font-weight: 700; }
 .deadline__status--ok { background: #E4F2EA; color: #1C6640; }
@@ -546,10 +552,14 @@ textarea.input { min-height: 132px; line-height: 1.8; resize: vertical; }
 .factors strong { display: block; color: var(--ink); }
 .leadtime { margin-top: 16px; padding: 28px 20px; background: var(--ink); color: var(--on-ink); }
 .leadtime__head { text-align: center; font-size: .9375rem; color: var(--on-ink-2); }
-.leadtime__head strong { display: block; margin: 4px 0; font-size: 1.75rem; letter-spacing: .08em; color: var(--on-ink); }
+.leadtime__main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; text-align: center; }
+.leadtime__main p { padding: 12px 4px; border: 1px solid rgba(255,255,255,.18); }
+.leadtime__main span { display: block; font-size: .75rem; letter-spacing: 0; white-space: nowrap; color: var(--on-ink-2); }
+.leadtime__main strong { display: block; margin-top: 2px; font-size: 1.625rem; letter-spacing: .06em; color: var(--on-ink); }
 .leadtime__steps { margin-top: 20px; border-top: 1px solid rgba(255,255,255,.18); }
 .leadtime__steps div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.18); font-size: .9375rem; }
-.leadtime__steps dd { color: var(--on-ink-2); white-space: nowrap; }
+.leadtime__steps dt { white-space: nowrap; }
+.leadtime__steps dd { color: var(--on-ink-2); white-space: nowrap; text-align: right; }
 .leadtime__advice { margin-top: 18px; font-size: .9375rem; }
 .leadtime .btn { margin-top: 18px; }
 

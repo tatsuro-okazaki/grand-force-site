@@ -67,14 +67,15 @@
 
   // ─────────────────────────────────────────────
   // ② 大会に間に合う？チェッカー
-  //   日数はサイトの記載（見積り1〜3営業日・デザイン1〜2週・仕様確定後 約4〜6週間で発送）から逆算。
+  //   納期の基本はウエア1か月〜／ぬいぐるみユニフォーム2か月〜。逆算は少し余裕を見て、生産 ウエア6週・ぬいぐるみ10週＋デザイン2週で行う。
   //   ARRIVAL_DAYS（届いてから大会までの余裕）は仮置き。運用に合わせてここを変える
   // ─────────────────────────────────────────────
-  const PLAN = { ARRIVAL_DAYS: 7, PRODUCTION_DAYS: 42, DESIGN_DAYS: 14 };
+  const PLAN = { ARRIVAL_DAYS: 7, DESIGN_DAYS: 14, PRODUCTION_DAYS: { wear: 42, plush: 70 } };
   $$("[data-deadline]").forEach((box) => {
     const input = $("[data-deadline-input]", box);
     const out = $("[data-deadline-result]", box);
     input.min = iso(addDays(today(), 1));
+    const kind = () => $("[data-deadline-kind]:checked", box)?.value || "wear";
     const render = () => {
       out.replaceChildren();
       if (!input.value) { out.hidden = true; return; }
@@ -86,7 +87,7 @@
         return;
       }
       const ship = weekday(addDays(event, -PLAN.ARRIVAL_DAYS));
-      const spec = weekday(addDays(ship, -PLAN.PRODUCTION_DAYS));
+      const spec = weekday(addDays(ship, -(PLAN.PRODUCTION_DAYS[kind()] || PLAN.PRODUCTION_DAYS.wear)));
       const consult = weekday(addDays(spec, -PLAN.DESIGN_DAYS));
       let level, head, msg;
       if (now <= consult) {
@@ -135,6 +136,7 @@
     };
     input.addEventListener("change", render);
     input.addEventListener("input", render);
+    $$("[data-deadline-kind]", box).forEach((r) => r.addEventListener("change", render));
   });
 
   // ─────────────────────────────────────────────
