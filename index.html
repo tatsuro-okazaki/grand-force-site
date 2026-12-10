@@ -2,39 +2,357 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>gran.d（グラン）｜ただいま準備中です</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    display: flex; align-items: center; justify-content: center;
-    padding: 32px 24px;
-    background: #1A1F2B; color: #FFFFFF;
-    font-family: 'Zen Kaku Gothic New', sans-serif;
-    text-align: center; letter-spacing: 0.06em;
-  }
-  main { max-width: 32rem; }
-  .brand { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.5rem; letter-spacing: 0.12em; }
-  .brand-sub { margin-top: 4px; font-size: 0.875rem; color: #A7B0BE; letter-spacing: 0.2em; }
-  .rule { width: 40px; height: 1px; background: #A7B0BE; margin: 36px auto; }
-  h1 { font-size: 1.25rem; font-weight: 500; line-height: 1.8; }
-  p { margin-top: 16px; font-size: 1rem; line-height: 2; color: #D5D9E0; }
-  a { color: #FFFFFF; text-underline-offset: 4px; }
-  .sns { margin-top: 32px; font-size: 0.9375rem; }
-  .sns a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
-</style>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>gran.d（グラン）｜チアユニフォーム・チア衣装のオーダー制作</title>
+<meta name="description" content="チア・ダンス・バレエのユニフォームとチームグッズをオーダー制作。ラインストーン・ホログラム加工に対応。ユニフォーム10着から、仕様確定後約4〜6週間でお届け。LINE・メールでお気軽にご相談ください。">
+<link rel="canonical" href="https://grand-force.com/">
+
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gran.d（グラン）">
+<meta property="og:title" content="gran.d（グラン）｜チアユニフォーム・チア衣装のオーダー制作">
+<meta property="og:description" content="チア・ダンス・バレエのユニフォームとチームグッズをオーダー制作。ラインストーン・ホログラム加工に対応。ユニフォーム10着から、仕様確定後約4〜6週間でお届け。LINE・メールでお気軽にご相談ください。">
+<meta property="og:url" content="https://grand-force.com/">
+<meta property="og:image" content="https://grand-force.com/images/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google Analytics（GA4）: 測定IDが決まったら G-XXXXXXXXXX を差し替えてコメントを外す（この1か所で全ページに効く）
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"株式会社grand","alternateName":["gran.d","グラン"],"url":"https://grand-force.com/","email":"info@grand-force.com","foundingDate":"2025","founder":{"@type":"Person","name":"道用 明日香"},"logo":"https://grand-force.com/apple-touch-icon.png","address":{"@type":"PostalAddress","postalCode":"107-0061","addressRegion":"東京都","addressLocality":"港区","streetAddress":"北青山1-3-3 三橋ビル3階","addressCountry":"JP"},"sameAs":["https://www.instagram.com/gran.d_shop/","https://lin.ee/nDyA5eZb"]}
+</script>
 </head>
-<body>
-<main>
-  <div class="brand">gran.d</div>
-  <div class="brand-sub">CHEER UNIFORM &amp; GOODS OEM</div>
-  <div class="rule" aria-hidden="true"></div>
-  <h1>ただいまサイトを準備中です</h1>
-  <p>公開まで、今しばらくお待ちください。</p>
-  <p class="sns">最新情報は <a href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener">Instagram @gran.d_shop</a> でお知らせしています。</p>
+
+<body class="page-home">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<!-- お知らせの帯（普段は細いラインのみ。js/news-data.js で pin: true のものがあるときだけ文字が出る） -->
+<div class="announce" data-news-bar aria-hidden="true"></div>
+
+<header class="site-header" id="header">
+  <div class="site-header__inner">
+    <a href="index.html" class="site-logo" aria-label="gran.d（グラン） トップへ">
+      <img src="images/logo.png" alt="gran.d" width="478" height="91">
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <a href="index.html#works" data-nav="works">制作事例</a>
+      <a href="items.html" data-nav="items">アイテム</a>
+      <a href="guide.html" data-nav="guide">ご注文ガイド</a>
+      <a href="news.html" data-nav="news">お知らせ</a>
+    </nav>
+    <div class="site-header__actions">
+      <a class="icon-btn" href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開きます）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg>
+      </a>
+      <a class="btn btn--ink btn--sm site-header__cta" href="estimate.html" data-nav="estimate">見積り依頼</a>
+    </div>
+  </div>
+</header>
+
+<!-- メニュー（スマホ・タブレットは画面下の「メニュー」で開く。PCはヘッダーのリンクを使う） -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__backdrop" data-menu-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="メニュー">
+    <div class="drawer__head">
+      <img src="images/logo.png" alt="gran.d" width="478" height="91">
+      <button type="button" class="icon-btn" data-menu-close aria-label="メニューを閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="drawer__cta">
+      <a class="btn btn--ink" href="estimate.html">見積りを依頼する</a>
+      <a class="btn btn--line" href="https://lin.ee/nDyA5eZb" target="_blank" rel="noopener">LINEで相談する</a>
+    </div>
+    <p class="drawer__group">SERVICE</p>
+    <ul class="drawer__list">
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="index.html#works">制作事例</a></li>
+      <li><a href="items.html">アイテム（加工前ボディ）</a></li>
+      <li><a href="items.html#craft-rules">加工のルール</a></li>
+      <li><a href="guide.html">ご注文ガイド</a></li>
+      <li class="is-child"><a href="guide.html#price">料金・納期の目安</a></li>
+      <li class="is-child"><a href="guide.html#flow">ご注文の流れ</a></li>
+      <li class="is-child"><a href="guide.html#faq">よくあるご質問</a></li>
+    </ul>
+    <p class="drawer__group">INFORMATION</p>
+    <ul class="drawer__list">
+      <li><a href="news.html">お知らせ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+      <li><a href="privacy.html">プライバシーポリシー</a></li>
+    </ul>
+    <a class="drawer__sns" href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg>
+      <span>INSTAGRAM</span><span class="drawer__sns-id">@gran.d_shop</span>
+    </a>
+  </div>
+</div>
+
+
+<main id="main">
+
+  <!-- ① ヒーロー：動画を全面に（レペット型）＋その下に言葉 -->
+  <section class="hero">
+    <div class="hero__media">
+      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="images/hero.webp" aria-label="ラインストーンとホログラムの加工イメージ">
+        <source src="images/hero.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="hero__toggle" aria-label="動画を一時停止" aria-pressed="false"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="hero__body">
+      <p class="en-label">CHEER UNIFORM &amp; GOODS OEM</p>
+      <h1 class="hero__title">“日常”に<br>デザインという<br>価値を</h1>
+      <p class="hero__lead">チア・ダンス・バレエのオリジナルユニフォームとチームグッズを制作。ラインストーンやホログラムで、特別な一枚に。</p>
+      <div class="hero__actions">
+        <a class="btn btn--ink" href="estimate.html">見積りを依頼する</a>
+        <a class="btn btn--outline" href="#works">制作事例を見る</a>
+      </div>
+      <dl class="facts">
+        <div><dt>最小ロットの目安</dt><dd>ユニフォーム10着〜</dd></div>
+        <div><dt>納期の目安</dt><dd>仕様確定後 約4〜6週間</dd></div>
+        <div><dt>対応エリア</dt><dd>全国発送</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ② 大会に間に合う？チェッカー（いちばん知りたいことに、その場で答える） -->
+  <section class="sec sec--mist" id="deadline" aria-labelledby="deadline-title">
+    <div class="wrap wrap--narrow">
+      <header class="sec-head">
+        <p class="sec-head__en">SCHEDULE</p>
+        <h2 class="sec-head__ja" id="deadline-title">大会に間に合う？</h2>
+      </header>
+      <p class="sec-lead">大会・発表会の日付を選ぶと、ご相談の目安日を逆算してお知らせします。</p>
+      <div class="deadline" data-deadline>
+        <label class="field-label" for="deadline-date">大会・発表会の日付</label>
+        <input class="input" type="date" id="deadline-date" data-deadline-input>
+        <div class="deadline__result" data-deadline-result aria-live="polite" hidden></div>
+      </div>
+      <p class="note">日数は目安です。アイテム・数量・時期によって変わります。お急ぎの場合もまずはご相談ください。</p>
+    </div>
+  </section>
+
+  <!-- ③ アイテム：丸い写真の横スクロール（チャコット型）→ タップでシミュレーターへ -->
+  <section class="sec" id="items" aria-labelledby="items-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-head__en">ITEMS</p>
+        <h2 class="sec-head__ja" id="items-title">加工前ボディ</h2>
+      </header>
+      <p class="sec-lead">ベースになるボディは10種類。タップすると、好きなカラーと加工で試せます。</p>
+    </div>
+    <ul class="circle-scroll" aria-label="加工前ボディの一覧（横にスクロールできます）">
+      <li><a href="simulator.html?item=uniform-short"><span class="circle"><img src="images/body/body-uniform-short.webp" alt="" width="800" height="800" loading="lazy"></span><span class="circle-label">ユニフォーム<small>半袖</small></span></a></li>
+      <li><a href="simulator.html?item=uniform-long"><span class="circle"><img src="images/body/body-uniform-long.webp" alt="" width="800" height="800" loading="lazy"></span><span class="circle-label">ユニフォーム<small>長袖</small></span></a></li>
+      <li><a href="simulator.html?item=tanktop"><span class="circle"><img src="images/body/body-tanktop.webp" alt="" width="800" height="800" loading="lazy"></span><span class="circle-label">タンクトップ</span></a></li>
+      <li><a href="simulator.html?item=tshirt"><span class="circle"><img src="images/body/body-tshirt.webp" alt="" width="800" height="800" loading="lazy"></span><span class="circle-label">Tシャツ</span></a></li>
+      <li><a href="simulator.html?item=shorts"><span class="circle"><img src="images/body/body-shorts.webp" alt="" width="800" height="800" loading="lazy"></span><span class="circle-label">ハーフパンツ</span></a></li>
+      <li><a href="simulator.html?item=sweat"><span class="circle"><img src="images/body/body-sweat.webp" alt="" width="800" height="800" loading="lazy"></span><span class="circle-label">スウェット</span></a></li>
+      <li><a href="simulator.html?item=jersey"><span class="circle"><img src="images/body/body-jersey.webp" alt="" width="1120" height="1073" loading="lazy" class="is-paper-bg"></span><span class="circle-label">ジャージ上下</span></a></li>
+      <li><a href="simulator.html?item=cap"><span class="circle"><img src="images/body/body-cap.webp" alt="" width="800" height="800" loading="lazy"></span><span class="circle-label">キャップ</span></a></li>
+      <li><a href="simulator.html?item=bag"><span class="circle"><img src="images/body/body-bag.webp" alt="" width="800" height="800" loading="lazy"></span><span class="circle-label">トートバッグ</span></a></li>
+      <li><a href="estimate.html"><span class="circle"><img src="images/body/body-other.webp" alt="" width="800" height="1000" loading="lazy"></span><span class="circle-label">その他グッズ</span></a></li>
+    </ul>
+    <div class="wrap">
+      <a class="btn btn--ink btn--block btn--center btn--sim" href="simulator.html">カラーシミュレーターで試す</a>
+      <a class="more-link" href="items.html">すべてのアイテムと加工のルール</a>
+    </div>
+  </section>
+
+  <!-- ③ 写真を全面に使った案内（レペット型） -->
+  <section class="tiles" aria-label="ご案内">
+    <a class="tile" href="#works">
+      <img src="images/hero.webp" alt="ラインストーンで装飾したタンクトップとTシャツ" width="1000" height="1250" loading="lazy">
+      <span class="tile__body">
+        <span class="tile__en">WORKS</span>
+        <span class="tile__ja">制作事例</span>
+        <span class="tile__more">詳細を見る</span>
+      </span>
+    </a>
+    <a class="tile" href="guide.html">
+      <img src="images/brand.webp" alt="デザイン画とラインストーン、リボンなどの素材" width="1000" height="1250" loading="lazy">
+      <span class="tile__body">
+        <span class="tile__en">ORDER GUIDE</span>
+        <span class="tile__ja">料金・納期・ご注文の流れ</span>
+        <span class="tile__more">詳細を見る</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- ④ ブランドストーリー（レペット型の文字ブロック） -->
+  <section class="sec story" id="story" aria-labelledby="story-title">
+    <div class="wrap wrap--narrow">
+      <p class="en-label en-label--center">OUR STORY</p>
+      <h2 class="story__title" id="story-title">踊る私たちの“日常”に、<br>デザインという価値を。</h2>
+      <div class="story__text">
+        <p><span class="phrase">可愛いチュチュを繕えば、</span><span class="phrase">思わず回りたくなる。</span><br><span class="phrase">ユニフォームに袖を通せば、</span><span class="phrase">気持ちが引き締まる。</span></p>
+        <p><span class="phrase">「グラン」ジュテのように、</span><span class="phrase">高く。</span><br><span class="phrase">「グラン」プリエのように、</span><span class="phrase">より深く。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 選ばれる理由 -->
+  <section class="sec sec--mist" id="reasons" aria-labelledby="reasons-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-head__en">REASONS</p>
+        <h2 class="sec-head__ja" id="reasons-title">選ばれる、3つの理由</h2>
+      </header>
+      <ol class="reasons">
+        <li class="reason">
+          <img class="reason__img" src="images/usp1.webp" alt="" width="600" height="600" loading="lazy">
+          <div>
+            <p class="reason__num">01</p>
+            <h3 class="reason__title">フルカスタムOEM</h3>
+            <p class="reason__text">サイズ・カラー・デザインからホログラムやラインストーンの配置まで、すべてを自由にカスタマイズ。チームのコンセプトを余すところなく形に。</p>
+          </div>
+        </li>
+        <li class="reason">
+          <img class="reason__img" src="images/usp2.webp" alt="" width="600" height="600" loading="lazy">
+          <div>
+            <p class="reason__num">02</p>
+            <h3 class="reason__title">職人による手仕事</h3>
+            <p class="reason__text">ラインストーンは一粒一粒、ホログラム加工は経験豊富な職人が手作業で仕上げます。機械では出せない繊細さと美しい仕上がりをお約束します。</p>
+          </div>
+        </li>
+        <li class="reason">
+          <img class="reason__img" src="images/usp3.webp" alt="" width="600" height="600" loading="lazy">
+          <div>
+            <p class="reason__num">03</p>
+            <h3 class="reason__title">伴走するサポート</h3>
+            <p class="reason__text">初めての方にもわかりやすく、ヒアリング・デザイン提案・進捗共有まで丁寧にサポート。納品後のサイズ追加・リピート対応も承ります。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ⑥ 制作事例 -->
+  <section class="sec" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-head__en">WORKS</p>
+        <h2 class="sec-head__ja" id="works-title">制作事例</h2>
+      </header>
+      <p class="sec-lead">制作した作品は Instagram で随時公開しています。</p>
+      <ul class="works-grid">
+        <li><a href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener"><img src="images/insta/insta3.webp" alt="タンクトップの制作事例" width="800" height="800" loading="lazy"><span>タンクトップ</span></a></li>
+        <li><a href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener"><img src="images/insta/insta5.webp" alt="スウェットの制作事例" width="800" height="800" loading="lazy"><span>スウェット</span></a></li>
+        <li><a href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener"><img src="images/insta/insta2.webp" alt="ぬいぐるみ衣装の制作事例" width="800" height="800" loading="lazy"><span>ぬいぐるみ衣装</span></a></li>
+        <li><a href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener"><img src="images/insta/insta1.webp" alt="バッグタグの制作事例" width="800" height="800" loading="lazy"><span>バッグタグ</span></a></li>
+        <li><a href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener"><img src="images/insta/insta4.webp" alt="巾着袋の制作事例" width="800" height="800" loading="lazy"><span>巾着袋</span></a></li>
+        <li><a href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener"><img src="images/insta/insta6.webp" alt="缶バッジの制作事例" width="800" height="800" loading="lazy"><span>缶バッジ</span></a></li>
+      </ul>
+      <a class="btn btn--outline btn--block btn--center" href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener">Instagram でもっと見る</a>
+    </div>
+  </section>
+
+  <!-- ⑦ ご注文ガイドへの近道（チャコット型のボタン一覧） -->
+  <section class="sec sec--mist" id="guide-links" aria-labelledby="guide-links-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-head__en">GUIDE</p>
+        <h2 class="sec-head__ja" id="guide-links-title">ご注文ガイド</h2>
+      </header>
+      <ul class="link-grid">
+        <li><a href="guide.html#price">料金・納期の目安</a></li>
+        <li><a href="guide.html#flow">ご注文の流れ</a></li>
+        <li><a href="guide.html#faq">よくあるご質問</a></li>
+        <li><a href="items.html#body-types">加工前ボディ</a></li>
+        <li><a href="items.html#craft-rules">加工のルール</a></li>
+        <li><a href="company.html">会社概要</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- お問い合わせ（見積り依頼ページ以外の全ページの末尾） -->
+<section class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="contact__en">CONTACT</p>
+    <h2 class="contact__title" id="contact-title">まずは、お気軽に<br>ご相談ください。</h2>
+    <p class="contact__lead">チーム名・人数・ご希望のアイテムなど、わかる範囲で構いません。</p>
+    <div class="contact__actions">
+      <a class="btn btn--paper btn--block" href="estimate.html">見積りを依頼する</a>
+      <a class="btn btn--line-dark btn--block" href="https://lin.ee/nDyA5eZb" target="_blank" rel="noopener">LINEで相談する</a>
+    </div>
+    <p class="contact__mail">メールでのお問い合わせ：<a href="mailto:info@grand-force.com">info@grand-force.com</a></p>
+  </div>
+</section>
+
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img class="site-footer__logo" src="images/logo.png" alt="gran.d" width="478" height="91" loading="lazy">
+    <p class="site-footer__tagline">CHEER UNIFORM &amp; GOODS OEM</p>
+    <div class="site-footer__nav">
+      <div>
+        <p class="site-footer__group">SERVICE</p>
+        <ul>
+          <li><a href="index.html#works">制作事例</a></li>
+          <li><a href="items.html">アイテム</a></li>
+          <li><a href="guide.html">ご注文ガイド</a></li>
+          <li><a href="estimate.html">見積り依頼</a></li>
+          <li><a href="https://lin.ee/nDyA5eZb" target="_blank" rel="noopener">LINEで相談</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-footer__group">INFORMATION</p>
+        <ul>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <a class="site-footer__sns" href="https://www.instagram.com/gran.d_shop/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg>
+      <span>@gran.d_shop</span>
+    </a>
+    <p class="site-footer__copy">© gran.d All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- 画面下のメニュー（スマホ・タブレット） -->
+<nav class="tabbar" aria-label="クイックメニュー">
+  <button type="button" class="tabbar__item" data-menu-open aria-controls="drawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>メニュー</span>
+  </button>
+  <a class="tabbar__item" href="items.html" data-nav="items">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4 6.5l1.6 4 2-.8V20h8.8V9.7l2 .8 1.6-4L15.5 4a3.6 3.6 0 0 1-7 0z"/></svg>
+    <span>アイテム</span>
+  </a>
+  <a class="tabbar__item" href="guide.html" data-nav="guide">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg>
+    <span>ガイド</span>
+  </a>
+  <a class="tabbar__item tabbar__item--accent" href="estimate.html" data-nav="estimate">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5 6 15 16.5 4.5l3 3L9 18z"/><path d="M14.5 6.5l3 3"/></svg>
+    <span>見積り</span>
+  </a>
+  <a class="tabbar__item" href="https://lin.ee/nDyA5eZb" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6c-5 0-9 3.2-9 7.2 0 3.6 3.1 6.5 7.4 7.1.3.1.7.2.8.5.1.2 0 .6 0 .8l-.1.8c0 .2-.2.9.8.5s5.3-3.1 7.2-5.3c1.3-1.4 2-2.8 2-4.3 0-4-4-7.3-9-7.3z"/></svg>
+    <span>LINE</span>
+  </a>
+</nav>
+
+<script src="js/news-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/tools.js"></script>
 </body>
 </html>
+
