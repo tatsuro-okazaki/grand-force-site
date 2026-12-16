@@ -1,4 +1,4 @@
-// gran.d v3 体験機能: 大会に間に合う？チェッカー / カラーシミュレーター / LINE共有 / 見積りフォーム
+// gran.d v3 体験機能: 大会に間に合う？チェッカー / カラーシミュレーター / LINE共有 / 料金の計算 / 公式LINEへ送る
 (() => {
   "use strict";
   const $ = (s, root = document) => root.querySelector(s);
@@ -51,6 +51,27 @@
   // 土日に当たったら直前の金曜日に寄せる（相談・確定・発送は平日に）
   const weekday = (d) => { const x = new Date(d); while (x.getDay() === 0 || x.getDay() === 6) x.setDate(x.getDate() - 1); return x; };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const yen = (n) => "¥" + Math.round(n).toLocaleString("ja-JP");
+
+  // ─────────────────────────────────────────────
+  // 公式LINEへ送る（お問い合わせの窓口は公式LINEだけ）
+  //   文章を入れた状態で、公式LINEのトーク画面を開く。念のためコピーもしておく
+  //   LINE_ID は公式アカウントのID（lin.ee/nDyA5eZb の転送先 @659elswt）
+  // ─────────────────────────────────────────────
+  const LINE_ID = "@659elswt";
+  const LINE_ASK = ["", "①お名前：", "②チーム名：", "③案件名：", "④希望個数：", "⑤希望納期："];
+  const sendLine = (text, statusEl) => {
+    const url = `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(text)}`;
+    try { navigator.clipboard?.writeText(text).catch(() => {}); } catch { /* コピーできなくても続ける */ }
+    // スマホ: LINEアプリのトーク画面に文章を入れて開く ／ PC: この仕組みが使えないため、公式LINEのページ（QRコード）を開く
+    if (matchMedia("(pointer: coarse)").matches) {
+      if (statusEl) statusEl.textContent = "LINEを開きます。メッセージが入っていないときは、コピー済みの内容を貼り付けて送ってください。";
+      location.href = url;
+    } else {
+      if (statusEl) statusEl.textContent = "内容をコピーしました。開いたページから公式LINEを友だち追加し、トークに貼り付けて送ってください。";
+      window.open("https://lin.ee/nDyA5eZb", "_blank", "noopener");
+    }
+  };
 
   // ─────────────────────────────────────────────
   // LINE共有: data-line-share を押すと、data-share-text と URL を入れて LINE の共有画面を開く
@@ -122,8 +143,17 @@
       });
       out.append(ol);
       const actions = el("div", "deadline__actions");
-      const a = el("a", "btn btn--ink btn--block", level === "ok" ? "この日程で相談する" : "急いで相談する");
-      a.href = `estimate.html?date=${iso(event)}`;
+      const a = el("button", "btn btn--ink btn--block", level === "ok" ? "この日程でLINE相談する" : "急いでLINEで相談する");
+      a.type = "button";
+      const kindName = kind() === "plush" ? "ぬいぐるみユニフォーム" : "ウエア";
+      a.addEventListener("click", () => sendLine([
+        "【大会に間に合う？から相談】",
+        `作るもの：${kindName}`,
+        `大会・発表会の日：${fmt(event)}`,
+        `相談の目安日：${fmt(consult)}`,
+        ...LINE_ASK.slice(0, 5),
+        `⑤希望納期：${fmt(event)}の大会に間に合わせたい`,
+      ].join("\n")));
       const share = el("button", "btn btn--outline btn--block btn--share", "チームのLINEに共有");
       share.type = "button";
       share.dataset.lineShare = "";
@@ -147,7 +177,7 @@
     const canvas = $("[data-sim-canvas]", sim);
     const base = $("[data-sim-base]", sim);
     const caption = $("[data-sim-caption]", sim);
-    const estimate = $("[data-sim-estimate]", sim);
+    const toLine = $("[data-sim-line]", sim);
     const share = $("[data-sim-share]", sim);
     const params = new URLSearchParams(location.search);
     const state = {
@@ -175,7 +205,12 @@
       $$("input[name]", sim).forEach((r) => (r.checked = state[r.name] === r.value));
       // 見積りへ引き継ぐ / LINE共有
       const q = `item=${state.item}&color=${state.color}&proc=${state.proc}`;
-      estimate.href = `estimate.html?${q}&from=simulator`;
+      toLine.dataset.text = [
+        "【カラーシミュレーターから相談】",
+        `アイテム：${it.name}`, `カラー：${co.name}`, `加工：${pr.name}`,
+        `${SITE}simulator.html?${q}`,
+        ...LINE_ASK,
+      ].join("\n");
       share.dataset.shareText = `【gran.d】${it.name}を${co.name}で、加工は${pr.name}。こんなイメージどう？`;
       share.dataset.shareUrl = `${SITE}simulator.html?${q}`;
       // このアイテムの制作例
@@ -184,69 +219,81 @@
       if (push) history.replaceState(null, "", `simulator.html?${q}`);
     };
     $$("input[name]", sim).forEach((r) => r.addEventListener("change", () => { state[r.name] = r.value; apply(true); }));
+    toLine.addEventListener("click", () => sendLine(toLine.dataset.text));
     apply(false);
   }
 
   // ─────────────────────────────────────────────
-  // 見積り依頼フォーム（estimate.html）
-  //   送信サーバーを使わず、①メールアプリで送る ②コピーしてLINEで送る の2通り
-  //   シミュレーター・チェッカーから来たときは内容を入れた状態で開く
+  // 料金の計算（price.html）
+  //   金額は price.html の表（data-price）から読む。料金を変えるときは表だけ直せばよい
   // ─────────────────────────────────────────────
-  const form = $("#estimateForm");
-  if (form) {
-    const status = $("#efStatus");
-    const MAIL = "info@grand-force.com";
-    const p = new URLSearchParams(location.search);
-    const setStatus = (msg, isError) => { status.textContent = msg; status.classList.toggle("is-error", !!isError); };
-    // 引き継ぎ
-    if (ITEMS[p.get("item")]) { const c = form.querySelector(`input[name="item"][value="${ITEMS[p.get("item")].name}"]`); if (c) c.checked = true; }
-    if (PROCS[p.get("proc")] && p.get("proc") !== "none") { const c = form.querySelector(`input[name="proc"][value="${PROCS[p.get("proc")].name}"]`); if (c) c.checked = true; }
-    if (/^\d{4}-\d{2}-\d{2}$/.test(p.get("date") || "")) form.elements.date.value = p.get("date");
-    const notes = [];
-    if (COLORS[p.get("color")]) notes.push(`カラー：${COLORS[p.get("color")].name}`);
-    if (p.get("from") === "simulator") notes.push("（カラーシミュレーターで選んだ内容です）");
-    if (notes.length && !form.elements.note.value) form.elements.note.value = notes.join("\n");
-    const carried = $("[data-carried]");
-    if (carried && (p.get("item") || p.get("date"))) {
-      const parts = [];
-      if (ITEMS[p.get("item")]) parts.push(ITEMS[p.get("item")].name);
-      if (COLORS[p.get("color")]) parts.push(COLORS[p.get("color")].name);
-      if (PROCS[p.get("proc")]) parts.push(PROCS[p.get("proc")].name);
-      if (p.get("date")) parts.push(`大会日 ${fmt(new Date(p.get("date") + "T00:00:00"))}`);
-      carried.textContent = `選んだ内容を入力済みです：${parts.join(" ／ ")}`;
-      carried.hidden = false;
-    }
-
-    const val = (n) => (form.elements[n]?.value || "").trim();
-    const multi = (n) => $$(`input[name="${n}"]:checked`, form).map((i) => i.value).join("、");
-    const buildText = () => [
-      "【見積り依頼】gran.d", "",
-      "■ チーム・団体名：" + val("team"),
-      "■ ご担当者名：" + val("name"),
-      "■ チームの種類：" + (val("kind") || "未選択"),
-      "■ お電話番号：" + (val("tel") || "なし"),
-      "■ 作りたいアイテム：" + (multi("item") || "未選択"),
-      "■ ご希望の加工：" + (multi("proc") || "未選択"),
-      "■ 数量（合計）：" + val("qty"),
-      "■ 着用日・ご希望の納期：" + (val("date") || "未定"),
-      "■ 大会・イベント名：" + (val("event") || "なし"),
-      "■ ご予算：" + (val("budget") || "未定・相談したい"),
-      "■ デザインのイメージ・ご要望：", val("note") || "なし",
-    ].join("\n");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); setStatus("必須項目（チーム・団体名、ご担当者名、数量）をご入力ください。", true); return; }
-      const text = buildText();
-      if ((e.submitter?.dataset.send || "mail") === "mail") {
-        location.href = `mailto:${MAIL}?subject=${encodeURIComponent("【見積り依頼】" + val("team"))}&body=${encodeURIComponent(text)}`;
-        setStatus(`メールアプリが開きます。参考画像があれば添付して送信してください。開かない場合は ${MAIL} 宛にお送りください。`);
-        return;
-      }
-      try { await navigator.clipboard.writeText(text); } catch { setStatus("コピーできませんでした。お手数ですが「メールで送る」をご利用ください。", true); return; }
-      const line = $('a.btn--line[href^="http"]')?.href;
-      if (!line) { setStatus("内容をコピーしました。お手数ですが「メールで送る」をご利用ください。"); return; }
-      setStatus("内容をコピーしました。LINEのトーク画面に貼り付けて送信してください。");
-      window.open(line, "_blank", "noopener");
+  const calc = $("[data-calc]");
+  if (calc) {
+    const items = $$("[data-menu][data-price]").map((r) => ({ id: r.dataset.id, name: r.dataset.name, price: +r.dataset.price, kind: r.dataset.kind, min: +(r.dataset.min || 10) }));
+    const sizes = $$("[data-print-size]").map((r) => ({ size: r.dataset.size, name: r.dataset.name, price: +r.dataset.price, pos: r.dataset.pos.split(",") }));
+    const sizeOf = (letter) => sizes.find((z) => z.pos.includes(letter));
+    const GROUPS = [["前", "ABCDEF"], ["後ろ", "GHIJKL"], ["すそ・袖", "MNO"]];
+    const itemBox = $("[data-calc-items]", calc), posBox = $("[data-calc-positions]", calc);
+    const qty = $("[data-calc-qty]", calc), result = $("[data-calc-result]", calc), status = $("[data-calc-status]", calc);
+    items.forEach((it, i) => {
+      const lab = el("label", "pick"), input = el("input"), span = el("span", null, it.name);
+      input.type = "radio"; input.name = "calc-item"; input.value = it.id; input.checked = i === 0;
+      span.append(el("small", null, yen(it.price) + (it.kind === "goods" ? "/個" : "/枚")));
+      lab.append(input, span); itemBox.append(lab);
     });
+    GROUPS.forEach(([label, letters]) => {
+      const g = el("div", "pos-group"); g.append(el("p", "pos-group__label", label));
+      const row = el("div", "picks picks--pos");
+      [...letters].forEach((L) => {
+        const z = sizeOf(L); if (!z) return;
+        const lab = el("label", "pick pick--pos"), input = el("input"), span = el("span", null, L);
+        input.type = "checkbox"; input.name = "calc-pos"; input.value = L;
+        span.append(el("small", null, `${z.size} ${yen(z.price)}`));
+        lab.append(input, span); row.append(lab);
+      });
+      g.append(row); posBox.append(g);
+    });
+    const read = () => {
+      const it = items.find((x) => x.id === $('input[name="calc-item"]:checked', calc)?.value) || items[0];
+      const wear = it.kind !== "goods";
+      const pos = wear ? $$('input[name="calc-pos"]:checked', calc).map((x) => x.value) : [];
+      const colorInput = $('input[name="calc-colors"]:checked', calc);
+      const extra = wear ? +colorInput.value : 0;
+      const n = Math.max(0, Math.floor(+qty.value || 0));
+      const printEach = pos.reduce((sum, L) => sum + sizeOf(L).price + extra, 0);
+      return { it, wear, pos, extra, colorLabel: colorInput.dataset.label, n, unit: it.price + printEach };
+    };
+    const render = () => {
+      const r = read();
+      $("[data-calc-print-box]", calc).hidden = !r.wear;
+      $("[data-calc-colors-box]", calc).hidden = !r.wear;
+      result.replaceChildren();
+      const row = (label, value, cls) => { const d = el("p", "calc__total" + (cls ? " " + cls : "")); d.append(el("span", null, label), el("strong", null, value)); return d; };
+      result.append(row(r.wear ? "1枚あたり" : "1個あたり", yen(r.unit), "calc__total--sub"), row(`合計（${r.n}${r.wear ? "枚" : "個"}）`, yen(r.unit * r.n)));
+      const lines = el("ul", "calc__lines");
+      const line = (a, b) => { const li = el("li"); li.append(el("span", null, a), el("span", null, b)); lines.append(li); };
+      line(r.wear ? `ボディ代（${r.it.name}）` : r.it.name, yen(r.it.price));
+      r.pos.forEach((L) => { const z = sizeOf(L); line(`プリント ${L}（${z.size}・${r.colorLabel}）`, yen(z.price + r.extra)); });
+      result.append(lines);
+      if (r.wear && !r.pos.length) result.append(el("p", "calc__warn", "プリント位置を選ぶと、プリント代も入ります。"));
+      if (r.n < r.it.min) result.append(el("p", "calc__warn", `定額メニューは${r.it.min}${r.wear ? "枚" : "個"}から承ります。少ない数はLINEでご相談ください。`));
+    };
+    $("[data-calc-line]", calc).addEventListener("click", () => {
+      const r = read();
+      const unit = r.wear ? "枚" : "個";
+      sendLine([
+        "【料金表から注文・相談】",
+        `アイテム：${r.it.name}`,
+        ...(r.wear ? [`プリント：${r.pos.length ? r.pos.map((L) => `${L}（${sizeOf(L).size}）`).join("・") + `／${r.colorLabel}` : "未定"}`] : []),
+        `数量：${r.n}${unit}`,
+        `目安：1${unit} ${yen(r.unit)} × ${r.n}${unit} ＝ ${yen(r.unit * r.n)}（税込・送料別）`,
+        ...LINE_ASK.slice(0, 4),
+        `④希望個数：${r.n}${unit}`,
+        "⑤希望納期：",
+      ].join("\n"), status);
+    });
+    calc.addEventListener("change", render);
+    qty.addEventListener("input", render);
+    render();
   }
 })();
