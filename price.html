@@ -113,7 +113,7 @@
         <a href="#plans">2つの注文方法</a>
         <a href="#wear">ウエア</a>
         <a href="#print">プリント位置</a>
-        <a href="#goods">グッズ</a>
+        <a href="#goods">缶バッジ・グッズ</a>
         <a href="#calc">料金を計算</a>
         <a href="#custom">オーダーメイド</a>
         <a href="#how">ご注文方法</a>
@@ -253,23 +253,61 @@
         <p class="sec-head__en">GOODS</p>
         <h2 class="sec-head__ja" id="goods-title">グッズの料金</h2>
       </header>
-      <div class="menu-card">
-        <p class="menu-card__head">缶バッジ（1個あたり・税込・30個から）<span class="needs-input">仮の金額</span></p>
-        <ul class="menu">
-          <li class="menu__row" data-menu data-id="badge32" data-name="缶バッジ 32mm" data-price="180" data-kind="goods" data-min="30">
-            <span class="menu__name">缶バッジ 32mm<small>小さめ・ポイント使いに</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥180</span>
-          </li>
-          <li class="menu__row" data-menu data-id="badge44" data-name="缶バッジ 44mm" data-price="200" data-kind="goods" data-min="30">
-            <span class="menu__name">缶バッジ 44mm<small>いちばん人気のサイズ</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥200</span>
-          </li>
-          <li class="menu__row" data-menu data-id="badge57" data-name="缶バッジ 57mm" data-price="230" data-kind="goods" data-min="30">
-            <span class="menu__name">缶バッジ 57mm<small>名前入り・写真入りに</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥230</span>
-          </li>
-        </ul>
-        <p class="menu-card__note">フルカラーでも同じ金額です。デザインは1種類あたりの金額です。</p>
+      <!-- 缶バッジ：正式価格（2026-12-27 オーナーの価格表）。data-ex は税抜の単価で、左から data-tiers の個数ごと。
+           金額を変えるときは data-ex と表の文字の両方を直す（計算は data-ex から税込を出す） -->
+      <div class="menu-card" id="badge">
+        <h3 class="tier-title">缶バッジ</h3>
+        <p class="menu-card__head">1個あたり・税込</p>
+        <table class="tier-table" data-tier-table data-id="badge" data-name="缶バッジ" data-tiers="10,50" data-quote-from="100" data-quote="100個以上は業務価格でご案内します。">
+          <thead><tr><th scope="col">サイズ</th><th scope="col">10〜49個</th><th scope="col">50〜99個</th></tr></thead>
+          <tbody>
+            <tr data-tier-size="32mm" data-ex="94,88"><th scope="row">32mm</th><td>¥103.4<small>税抜 ¥94</small></td><td>¥96.8<small>税抜 ¥88</small></td></tr>
+            <tr data-tier-size="38mm" data-ex="114,106"><th scope="row">38mm</th><td>¥125.4<small>税抜 ¥114</small></td><td>¥116.6<small>税抜 ¥106</small></td></tr>
+            <tr data-tier-size="44mm" data-ex="130,122"><th scope="row">44mm</th><td>¥143<small>税抜 ¥130</small></td><td>¥134.2<small>税抜 ¥122</small></td></tr>
+            <tr data-tier-size="57mm" data-ex="146,140"><th scope="row">57mm</th><td>¥160.6<small>税抜 ¥146</small></td><td>¥154<small>税抜 ¥140</small></td></tr>
+            <tr data-tier-size="76mm" data-ex="170,160"><th scope="row">76mm</th><td>¥187<small>税抜 ¥170</small></td><td>¥176<small>税抜 ¥160</small></td></tr>
+            <tr data-tier-size="37mm 角丸" data-ex="150,146"><th scope="row">37mm<small>角丸<br>正方形</small></th><td>¥165<small>税抜 ¥150</small></td><td>¥160.6<small>税抜 ¥146</small></td></tr>
+            <tr data-tier-size="70×44mm 角丸" data-ex="160,150"><th scope="row">70×44mm<small>角丸<br>タテ・ヨコ対応</small></th><td>¥176<small>税抜 ¥160</small></td><td>¥165<small>税抜 ¥150</small></td></tr>
+            <tr data-tier-size="78×53mm 角丸" data-ex="180,170"><th scope="row">78×53mm<small>角丸<br>タテ・ヨコ対応</small></th><td>¥198<small>税抜 ¥180</small></td><td>¥187<small>税抜 ¥170</small></td></tr>
+          </tbody>
+        </table>
+        <p class="tier-more"><strong>100個以上</strong>業務価格でご案内します。<a href="https://lin.ee/nDyA5eZb" target="_blank" rel="noopener">公式LINEで問い合わせる</a></p>
       </div>
       <div class="menu-card">
-        <p class="menu-card__head">トートバッグ（1枚あたり・税込）<span class="needs-input">仮の金額</span></p>
+        <h3 class="tier-title">ネーム入れ缶バッジ</h3>
+        <p class="menu-card__head">1個あたり・税込</p>
+        <table class="tier-table" data-tier-table data-id="badge-name" data-name="ネーム入れ缶バッジ" data-tiers="5,10" data-quote-from="50" data-quote="50個以上は別途お見積りします。">
+          <thead><tr><th scope="col">サイズ</th><th scope="col">5〜9個</th><th scope="col">10〜49個</th></tr></thead>
+          <tbody>
+            <tr data-tier-size="31mm" data-ex="550,450"><th scope="row">31mm</th><td>¥605<small>税抜 ¥550</small></td><td>¥495<small>税抜 ¥450</small></td></tr>
+            <tr data-tier-size="56mm" data-ex="660,530"><th scope="row">56mm</th><td>¥726<small>税抜 ¥660</small></td><td>¥583<small>税抜 ¥530</small></td></tr>
+          </tbody>
+        </table>
+        <p class="tier-more"><strong>50個以上</strong>別途お見積りします。<a href="https://lin.ee/nDyA5eZb" target="_blank" rel="noopener">公式LINEで問い合わせる</a></p>
+      </div>
+      <div class="menu-card">
+        <h3 class="tier-title">缶バッジのオプション</h3>
+        <p class="menu-card__head">税込</p>
+        <ul class="menu">
+          <li class="menu__row" data-tier-opt data-id="pack" data-name="個包装" data-ex="10" data-per="each">
+            <span class="menu__name">個包装<small>税抜 ¥10</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥11<small>/個</small></span>
+          </li>
+          <li class="menu__row" data-tier-opt data-id="design" data-name="デザイン費" data-ex="2500" data-per="once">
+            <span class="menu__name">デザイン費<small>税抜 ¥2,500</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥2,750</span>
+          </li>
+          <li class="menu__row">
+            <span class="menu__name">調整費<small>税抜 ¥1,000〜1,500</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥1,100〜1,650</span>
+          </li>
+        </ul>
+        <ul class="price-notes">
+          <li>調整費は、お持ち込みの画像の形式により調整が必要な場合にかかります。</li>
+          <li>送料は別途かかります。</li>
+          <li>合計に1円未満が出る場合は、お会計時に端数を処理します。</li>
+        </ul>
+      </div>
+      <div class="menu-card">
+        <h3 class="tier-title">トートバッグ</h3>
+        <p class="menu-card__head">1枚あたり・税込<span class="needs-input">仮の金額</span></p>
         <ul class="menu">
           <li class="menu__row" data-menu data-id="tote" data-name="トートバッグ" data-price="1200" data-kind="wear">
             <span class="menu__name">トートバッグ<small>キャンバス・コットン／プリント代は上の表と同じ</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥1,200</span>
@@ -287,11 +325,19 @@
         <p class="sec-head__en">CALCULATOR</p>
         <h2 class="sec-head__ja" id="calc-title">料金を計算する</h2>
       </header>
-      <p class="sec-lead">アイテム・プリント位置・枚数を選ぶと、金額の目安がわかります。選んだ内容は、そのままLINEで送れます。</p>
+      <p class="sec-lead">アイテム・プリント位置（缶バッジはサイズ）・数を選ぶと、金額の目安がわかります。選んだ内容は、そのままLINEで送れます。</p>
       <div class="calc" data-calc>
         <fieldset class="calc__group">
           <legend class="field-label">1. アイテム</legend>
           <div class="picks" data-calc-items></div>
+        </fieldset>
+        <fieldset class="calc__group" data-calc-size-box hidden>
+          <legend class="field-label">2. サイズ</legend>
+          <div class="picks" data-calc-sizes></div>
+        </fieldset>
+        <fieldset class="calc__group" data-calc-opt-box hidden>
+          <legend class="field-label">3. オプション<small>（必要なものだけ）</small></legend>
+          <div class="picks" data-calc-opts></div>
         </fieldset>
         <fieldset class="calc__group" data-calc-print-box>
           <legend class="field-label">2. プリント位置<small>（いくつでも選べます）</small></legend>

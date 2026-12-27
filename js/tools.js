@@ -52,6 +52,8 @@
   const weekday = (d) => { const x = new Date(d); while (x.getDay() === 0 || x.getDay() === 6) x.setDate(x.getDate() - 1); return x; };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const yen = (n) => "¥" + Math.round(n).toLocaleString("ja-JP");
+  // 単価用：¥103.4 のように小数1桁まで出す
+  const yenUnit = (n) => "¥" + n.toLocaleString("ja-JP", { maximumFractionDigits: 1 });
 
   // ─────────────────────────────────────────────
   // 公式LINEへ送る（お問い合わせの窓口は公式LINEだけ）
@@ -225,11 +227,20 @@
 
   // ─────────────────────────────────────────────
   // 料金の計算（price.html）
-  //   金額は price.html の表（data-price）から読む。料金を変えるときは表だけ直せばよい
+  //   金額は price.html の表（data-price、缶バッジは税抜単価の data-ex）から読む。料金を変えるときは表だけ直せばよい
   // ─────────────────────────────────────────────
   const calc = $("[data-calc]");
   if (calc) {
     const items = $$("[data-menu][data-price]").map((r) => ({ id: r.dataset.id, name: r.dataset.name, price: +r.dataset.price, kind: r.dataset.kind, min: +(r.dataset.min || 10) }));
+    // 缶バッジ：個数で単価が変わる表（税抜単価）。最初の区切りが最小個数、quoteFrom 以上はお見積り
+    const nums = (v) => v.split(",").map(Number);
+    $$("[data-tier-table]").forEach((t) => items.push({
+      id: t.dataset.id, name: t.dataset.name, kind: "tier", tiers: nums(t.dataset.tiers), min: nums(t.dataset.tiers)[0],
+      quoteFrom: +t.dataset.quoteFrom, quote: t.dataset.quote,
+      sizes: $$("[data-tier-size]", t).map((r) => ({ name: r.dataset.tierSize, ex: nums(r.dataset.ex) })),
+    }));
+    const opts = $$("[data-tier-opt]").map((r) => ({ id: r.dataset.id, name: r.dataset.name, ex: +r.dataset.ex, each: r.dataset.per === "each" }));
+    const withTax = (ex) => (ex * 11) / 10;
     const sizes = $$("[data-print-size]").map((r) => ({ size: r.dataset.size, name: r.dataset.name, price: +r.dataset.price, pos: r.dataset.pos.split(",") }));
     const sizeOf = (letter) => sizes.find((z) => z.pos.includes(letter));
     const GROUPS = [["前", "ABCDEF"], ["後ろ", "GHIJKL"], ["すそ・袖", "MNO"]];
@@ -238,7 +249,7 @@
     items.forEach((it, i) => {
       const lab = el("label", "pick"), input = el("input"), span = el("span", null, it.name);
       input.type = "radio"; input.name = "calc-item"; input.value = it.id; input.checked = i === 0;
-      span.append(el("small", null, yen(it.price) + (it.kind === "goods" ? "/個" : "/枚")));
+      span.append(el("small", null, it.kind === "tier" ? yenUnit(withTax(Math.min(...it.sizes.flatMap((z) => z.ex)))) + "〜/個" : yen(it.price) + "/枚"));
       lab.append(input, span); itemBox.append(lab);
     });
     GROUPS.forEach(([label, letters]) => {
@@ -253,42 +264,92 @@
       });
       g.append(row); posBox.append(g);
     });
+    const sizeBox = $("[data-calc-sizes]", calc), optBox = $("[data-calc-opts]", calc);
+    opts.forEach((o) => {
+      const lab = el("label", "pick"), input = el("input"), span = el("span", null, o.name);
+      input.type = "checkbox"; input.name = "calc-opt"; input.value = o.id;
+      span.append(el("small", null, "+" + yen(withTax(o.ex)) + (o.each ? "/個" : "")));
+      lab.append(input, span); optBox.append(lab);
+    });
+    // 缶バッジのサイズは種類ごとに違うので、アイテムを変えたら作り直す
+    const drawSizes = (it) => {
+      if (it.kind !== "tier" || sizeBox.dataset.for === it.id) return;
+      sizeBox.dataset.for = it.id;
+      sizeBox.replaceChildren(...it.sizes.map((z, i) => {
+        const lab = el("label", "pick"), input = el("input");
+        input.type = "radio"; input.name = "calc-size"; input.value = i; input.checked = i === 0;
+        lab.append(input, el("span", null, z.name)); return lab;
+      }));
+    };
+    const current = () => items.find((x) => x.id === $('input[name="calc-item"]:checked', calc)?.value) || items[0];
+    const count = () => Math.max(0, Math.floor(+qty.value || 0));
+    const readTier = (it) => {
+      const n = count(), z = it.sizes[+($('input[name="calc-size"]:checked', calc)?.value || 0)];
+      const tier = Math.max(0, it.tiers.filter((t) => n >= t).length - 1);
+      const picked = opts.filter((o) => $(`input[name="calc-opt"][value="${o.id}"]`, calc).checked);
+      const totalEx = z.ex[tier] * n + picked.reduce((sum, o) => sum + o.ex * (o.each ? n : 1), 0);
+      return { it, n, z, ex: z.ex[tier], picked, total: Math.floor(withTax(totalEx)), state: n < it.min ? "few" : n >= it.quoteFrom ? "quote" : "ok" };
+    };
     const read = () => {
-      const it = items.find((x) => x.id === $('input[name="calc-item"]:checked', calc)?.value) || items[0];
-      const wear = it.kind !== "goods";
-      const pos = wear ? $$('input[name="calc-pos"]:checked', calc).map((x) => x.value) : [];
+      const it = current();
+      const pos = $$('input[name="calc-pos"]:checked', calc).map((x) => x.value);
       const colorInput = $('input[name="calc-colors"]:checked', calc);
-      const extra = wear ? +colorInput.value : 0;
-      const n = Math.max(0, Math.floor(+qty.value || 0));
+      const extra = +colorInput.value;
+      const n = count();
       const printEach = pos.reduce((sum, L) => sum + sizeOf(L).price + extra, 0);
-      return { it, wear, pos, extra, colorLabel: colorInput.dataset.label, n, unit: it.price + printEach };
+      return { it, pos, extra, colorLabel: colorInput.dataset.label, n, unit: it.price + printEach };
     };
     const render = () => {
-      const r = read();
-      $("[data-calc-print-box]", calc).hidden = !r.wear;
-      $("[data-calc-colors-box]", calc).hidden = !r.wear;
+      const it = current(), tier = it.kind === "tier";
+      drawSizes(it);
+      $("[data-calc-print-box]", calc).hidden = $("[data-calc-colors-box]", calc).hidden = tier;
+      $("[data-calc-size-box]", calc).hidden = $("[data-calc-opt-box]", calc).hidden = !tier;
       result.replaceChildren();
       const row = (label, value, cls) => { const d = el("p", "calc__total" + (cls ? " " + cls : "")); d.append(el("span", null, label), el("strong", null, value)); return d; };
-      result.append(row(r.wear ? "1枚あたり" : "1個あたり", yen(r.unit), "calc__total--sub"), row(`合計（${r.n}${r.wear ? "枚" : "個"}）`, yen(r.unit * r.n)));
       const lines = el("ul", "calc__lines");
       const line = (a, b) => { const li = el("li"); li.append(el("span", null, a), el("span", null, b)); lines.append(li); };
-      line(r.wear ? `ボディ代（${r.it.name}）` : r.it.name, yen(r.it.price));
+      if (tier) {
+        const r = readTier(it);
+        if (r.state === "few") return result.append(el("p", "calc__warn", `${it.name}は${it.min}個から承ります。少ない数はLINEでご相談ください。`));
+        if (r.state === "quote") return result.append(row(`${r.n}個`, "お見積り"), el("p", "calc__ask", `${it.quote}このままLINEで送ってください。`));
+        result.append(row("1個あたり", yenUnit(withTax(r.ex)), "calc__total--sub"), row(`合計（${r.n}個）`, yen(r.total)));
+        line(`${it.name} ${r.z.name} × ${r.n}個`, yenUnit(withTax(r.ex * r.n)));
+        r.picked.forEach((o) => line(o.each ? `${o.name} × ${r.n}個` : o.name, yenUnit(withTax(o.ex * (o.each ? r.n : 1)))));
+        return result.append(lines);
+      }
+      const r = read();
+      result.append(row("1枚あたり", yen(r.unit), "calc__total--sub"), row(`合計（${r.n}枚）`, yen(r.unit * r.n)));
+      line(`ボディ代（${it.name}）`, yen(it.price));
       r.pos.forEach((L) => { const z = sizeOf(L); line(`プリント ${L}（${z.size}・${r.colorLabel}）`, yen(z.price + r.extra)); });
       result.append(lines);
-      if (r.wear && !r.pos.length) result.append(el("p", "calc__warn", "プリント位置を選ぶと、プリント代も入ります。"));
-      if (r.n < r.it.min) result.append(el("p", "calc__warn", `定額メニューは${r.it.min}${r.wear ? "枚" : "個"}から承ります。少ない数はLINEでご相談ください。`));
+      if (!r.pos.length) result.append(el("p", "calc__warn", "プリント位置を選ぶと、プリント代も入ります。"));
+      if (r.n < it.min) result.append(el("p", "calc__warn", `定額メニューは${it.min}枚から承ります。少ない数はLINEでご相談ください。`));
+    };
+    const tierText = (it) => {
+      const r = readTier(it);
+      return [
+        `サイズ：${r.z.name}`,
+        `オプション：${r.picked.map((o) => o.name).join("・") || "なし"}`,
+        `数量：${r.n}個`,
+        `目安：${r.state === "ok" ? `1個 ${yenUnit(withTax(r.ex))}、合計 ${yen(r.total)}（税込・送料別）` : "お見積り希望"}`,
+      ];
+    };
+    const wearText = () => {
+      const r = read();
+      return [
+        `プリント：${r.pos.length ? r.pos.map((L) => `${L}（${sizeOf(L).size}）`).join("・") + `／${r.colorLabel}` : "未定"}`,
+        `数量：${r.n}枚`,
+        `目安：1枚 ${yen(r.unit)} × ${r.n}枚 ＝ ${yen(r.unit * r.n)}（税込・送料別）`,
+      ];
     };
     $("[data-calc-line]", calc).addEventListener("click", () => {
-      const r = read();
-      const unit = r.wear ? "枚" : "個";
+      const it = current(), tier = it.kind === "tier";
       sendLine([
         "【料金表から注文・相談】",
-        `アイテム：${r.it.name}`,
-        ...(r.wear ? [`プリント：${r.pos.length ? r.pos.map((L) => `${L}（${sizeOf(L).size}）`).join("・") + `／${r.colorLabel}` : "未定"}`] : []),
-        `数量：${r.n}${unit}`,
-        `目安：1${unit} ${yen(r.unit)} × ${r.n}${unit} ＝ ${yen(r.unit * r.n)}（税込・送料別）`,
+        `アイテム：${it.name}`,
+        ...(tier ? tierText(it) : wearText()),
         ...LINE_ASK.slice(0, 4),
-        `④希望個数：${r.n}${unit}`,
+        `④希望個数：${count()}${tier ? "個" : "枚"}`,
         "⑤希望納期：",
       ].join("\n"), status);
     });

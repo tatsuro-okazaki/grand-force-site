@@ -699,6 +699,19 @@ textarea.input { min-height: 132px; line-height: 1.8; resize: vertical; }
 .price-notes li::before { content: "※"; position: absolute; left: 0; }
 .price-notes__lead { margin-top: 20px; font-size: .9375rem; color: var(--ink-2); }
 .price-notes__lead a, .price-notes a { text-decoration: underline; text-underline-offset: 3px; }
+/* 個数で単価が変わる表（缶バッジ） */
+.tier-title { font-size: 1.125rem; font-weight: 700; letter-spacing: .06em; }
+.tier-table { width: 100%; margin-top: 10px; border-collapse: collapse; }
+.tier-table th, .tier-table td { padding: 11px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+.tier-table th:first-child { padding-left: 10px; text-align: left; }
+.tier-table thead th { background: var(--ink); color: var(--on-ink); border: 0; font-size: .8125rem; font-weight: 700; white-space: nowrap; }
+.tier-table tbody th { font-size: .9375rem; font-weight: 700; line-height: 1.4; }
+.tier-table tbody tr:nth-child(even) { background: var(--mist); }
+.tier-table td { font-family: var(--font-en); font-size: 1.125rem; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.tier-table small { display: block; font-family: var(--font-ja); font-size: .75rem; font-weight: 400; color: var(--muted); }
+.tier-more { margin-top: 14px; padding: 14px 14px 4px; background: var(--mist); font-size: .9375rem; }
+.tier-more strong { display: block; }
+.tier-more a { display: flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 /* プリント位置 */
 .print-grid { display: grid; gap: 24px; }
 .print-map { margin: 0; }
@@ -741,6 +754,7 @@ textarea.input { min-height: 132px; line-height: 1.8; resize: vertical; }
 .calc__lines { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--ink-2); }
 .calc__lines li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
 .calc__warn { margin-top: 10px; font-size: .8125rem; font-weight: 700; color: #9E2828; }
+.calc__ask { margin-top: 8px; font-size: .875rem; color: var(--ink-2); }
 .calc__status { margin-top: 10px; font-size: .875rem; color: var(--ink-2); }
 .calc__status:empty { display: none; }
 .calc__note { margin-top: 12px; font-size: .8125rem; color: var(--muted); }
