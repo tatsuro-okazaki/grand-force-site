@@ -276,8 +276,8 @@
       <div class="menu-card">
         <h3 class="tier-title">ネーム入れ缶バッジ</h3>
         <p class="menu-card__head">1個あたり・税込</p>
-        <table class="tier-table" data-tier-table data-id="badge-name" data-name="ネーム入れ缶バッジ" data-tiers="5,10" data-quote-from="50" data-quote="50個以上は別途お見積りします。">
-          <thead><tr><th scope="col">サイズ</th><th scope="col">5〜9個</th><th scope="col">10〜49個</th></tr></thead>
+        <table class="tier-table" data-tier-table data-id="badge-name" data-name="ネーム入れ缶バッジ" data-tiers="5,11" data-quote-from="50" data-quote="50個以上は別途お見積りします。">
+          <thead><tr><th scope="col">サイズ</th><th scope="col">5〜10個</th><th scope="col">11〜49個</th></tr></thead>
           <tbody>
             <tr data-tier-size="31mm" data-ex="550,450"><th scope="row">31mm</th><td>¥605<small>税抜 ¥550</small></td><td>¥495<small>税抜 ¥450</small></td></tr>
             <tr data-tier-size="56mm" data-ex="660,530"><th scope="row">56mm</th><td>¥726<small>税抜 ¥660</small></td><td>¥583<small>税抜 ¥530</small></td></tr>
@@ -293,16 +293,17 @@
             <span class="menu__name">個包装<small>税抜 ¥10</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥11<small>/個</small></span>
           </li>
           <li class="menu__row" data-tier-opt data-id="design" data-name="デザイン費" data-ex="2500" data-per="once">
-            <span class="menu__name">デザイン費<small>税抜 ¥2,500</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥2,750</span>
+            <span class="menu__name">デザイン費<small>初回など、デザインを作る場合／税抜 ¥2,500</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥2,750</span>
           </li>
           <li class="menu__row">
             <span class="menu__name">調整費<small>税抜 ¥1,000〜1,500</small></span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">¥1,100〜1,650</span>
           </li>
         </ul>
         <ul class="price-notes">
+          <li>デザイン費は、初回などデザインを新しく作るときに必ずかかる固定の費用です。追加注文や、デザインをお持ち込みの場合はかかりません。</li>
           <li>調整費は、お持ち込みの画像の形式により調整が必要な場合にかかります。</li>
           <li>送料は別途かかります。</li>
-          <li>合計に1円未満が出る場合は、お会計時に端数を処理します。</li>
+          <li>合計に1円未満が出る場合は、切り上げます。</li>
         </ul>
       </div>
       <div class="menu-card">
@@ -335,8 +336,12 @@
           <legend class="field-label">2. サイズ</legend>
           <div class="picks" data-calc-sizes></div>
         </fieldset>
+        <fieldset class="calc__group" data-calc-design-box hidden>
+          <legend class="field-label">3. デザイン</legend>
+          <div class="picks" data-calc-designs></div>
+        </fieldset>
         <fieldset class="calc__group" data-calc-opt-box hidden>
-          <legend class="field-label">3. オプション<small>（必要なものだけ）</small></legend>
+          <legend class="field-label">4. オプション<small>（必要なものだけ）</small></legend>
           <div class="picks" data-calc-opts></div>
         </fieldset>
         <fieldset class="calc__group" data-calc-print-box>
@@ -352,7 +357,7 @@
           </div>
         </fieldset>
         <div class="calc__group">
-          <label class="field-label" for="calc-qty">4. 枚数・個数</label>
+          <label class="field-label" for="calc-qty"><span data-calc-qty-no>4</span>. 枚数・個数</label>
           <input class="input calc__qty" type="number" id="calc-qty" min="1" max="9999" step="1" value="20" inputmode="numeric" data-calc-qty>
         </div>
         <div class="calc__result" data-calc-result aria-live="polite"></div>
